@@ -1,0 +1,186 @@
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mi Board de Películas</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CONTENEDOR DE LAS CARDS */
+#movies-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* TARJETA */
+.movie-card {
+  background: white;
+  width: 200px;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* BOTÓN + */
+#add-btn {
+  margin-bottom: 20px;
+  background: #0c68ff;
+  color: white;
+  border: none;
+  font-size: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* FORMULARIO */
+#add-form {
+  display: none;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin-bottom: 25px;
+}
+
+#add-form input {
+  width: 250px;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#add-form button {
+  padding: 8px 12px;
+  background: #0c68ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOTÓN + -->
+<button id="add-btn">+</button>
+
+<!-- FORMULARIO -->
+<div id="add-form">
+  <input id="movie-title" type="text" placeholder="Título de la película" />
+  <input id="movie-img" type="text" placeholder="URL de la imagen" />
+  <button id="save-movie">Agregar</button>
+</div>
+
+<!-- CONTENEDOR DONDE VAN LAS PELÍCULAS -->
+<div id="movies-container">
+
+  <!-- AQUÍ PEGUÉ TODAS LAS PELIS QUE YA TENÍAS -->
+
+  <div class="movie-card">
+    <img src="https://upload.wikimedia.org/wikipedia/en/d/dd/Almost_famous_poster1.jpg" alt="Almost Famous" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://shop.trigon-film.org/en/DVD/Triangle_of_Sadness/cover_full.jpg" alt="Triangle of Sadness" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://m.media-amazon.com/images/M/MV5BMTk3MzUxOTQyNF5BMl5BanBnXkFtZTgwODM3Mjc1MDE@._V1_.jpg" alt="Lost Highway" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Sunset_Boulevard_%281950_poster%29.jpg" alt="Sunset Boulevard" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://m.media-amazon.com/images/M/MV5BZGMzYzhjNWUtOTlkOC00NjkzLWEyNDAtZjEwMGEwODI1ZjFjXkEyXkFqcGc@._V1_.jpg" alt="Babylon" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://m.media-amazon.com/images/M/MV5BNjU0NDFkMTQtZWY5OS00MmZhLTg3Y2QtZmJhMzMzMWYyYjc2XkEyXkFqcGc@._V1_.jpg" alt="2001" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://decine21.com/img/upload/obras/casablanca-6379/casablanca-6379-c.jpg" alt="Casablanca" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/The_Birds_original_poster.jpg" alt="Los Pájaros" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://m.media-amazon.com/images/M/MV5BMjA5Njk3MjM4OV5BMl5BanBnXkFtZTcwMTc5MTE1MQ@@._V1_FMjpg_UX1000_.jpg" alt="No Country for Old Men" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+  <div class="movie-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Some_Like_It_Hot_%281959_poster%29.png/960px-Some_Like_It_Hot_%281959_poster%29.png" alt="Some Like It Hot" />
+    <label><input type="checkbox" /> Vista</label>
+  </div>
+
+</div>
+
+<script>
+// BOTÓN +
+document.getElementById("add-btn").addEventListener("click", () => {
+  const form = document.getElementById("add-form");
+  form.style.display = form.style.display === "none" ? "block" : "none";
+});
+
+// BOTÓN AGREGAR
+document.getElementById("save-movie").addEventListener("click", () => {
+  const title = document.getElementById("movie-title").value;
+  const img = document.getElementById("movie-img").value;
+
+  if (!title || !img) {
+    alert("Poné el título y la imagen :)");
+    return;
+  }
+
+  const container = document.getElementById("movies-container");
+
+  const card = document.createElement("div");
+  card.className = "movie-card";
+
+  card.innerHTML = `
+    <img src="${img}" alt="${title}" />
+    <label><input type="checkbox" /> Vista</label>
+  `;
+
+  container.appendChild(card);
+
+  document.getElementById("movie-title").value = "";
+  document.getElementById("movie-img").value = "";
+});
+</script>
+
+</body>
+</html>
